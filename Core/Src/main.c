@@ -361,7 +361,7 @@ void spi_setup() {
 
 	// Configure: Master selection, Fpck / 8 clock rate to be safely below display maximum,
 	// Internal Slave select, software slave management select, enable spi peripheral
-	// Enable spi peripheral the end to make sure all configuration is set
+	// Enable spi peripheral the end to make sure all configuration is set before turned on
 	MY_SPI2->SPI_CR1 = MY_SPI_CR1_MSTR | (2U << 3) | MY_SPI_CR1_SSI | MY_SPI_CR1_SSM | MY_SPI_CR1_SPE;
 }
 
@@ -531,11 +531,11 @@ int main(void)
 
   display_fill_area(0, 0, 240, 320, BLACK);  // clear the screen
 
-  // title and buffer line below
+  // title and buffer line below it
   display_draw_string(10, 12, "SYSMON", WHITE, BLACK, 3);
   display_fill_area(10, 42, 220, 1, GRAY);
 
-  // labels for data
+  // data labels
   display_draw_string(10, 56, "CPU", GRAY, BLACK, 2);
   display_draw_string(10, 84, "RAM", GRAY, BLACK, 2);
   display_draw_string(10, 112, "MEM", GRAY, BLACK, 2);
@@ -546,7 +546,7 @@ int main(void)
   display_draw_string(10, 252, "NET", GRAY, BLACK, 2);
   display_draw_string(10, 280, "TIME", GRAY, BLACK, 2);
 
-  // default to --
+  // -- defualt, only change if there is data incoming
   display_draw_string(106, 56, "--", WHITE, BLACK, 2);
   display_draw_string(106, 84, "--", WHITE, BLACK, 2);
   display_draw_string(106, 112, "--", WHITE, BLACK, 2);
